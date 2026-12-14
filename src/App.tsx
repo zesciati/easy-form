@@ -1,10 +1,10 @@
 function App() {
   return (
     <>
-      <div className="bg-white max-w-2xl mx-auto">
+      <div className="bg-white max-w-2xl mx-auto mt-18 p-4 rounded-md shadow-xl">
         <header>
           <h1 className="text-3xl">Personal information</h1>
-          <p>Fill out the fields marked with (*)</p>
+          <p className="border-b border-gray-400">Fill out the fields marked with (*)</p>
         </header>
 
         <main>
