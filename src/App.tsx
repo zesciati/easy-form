@@ -1,4 +1,22 @@
+import { useState } from "react";
+
+const [form, setForm] = useState({fullname: '', email:'', phone:''});
+
+// const handleSubmit =;  
+const handleChange = (e: React.ChangeEvent<HTMLInputElement>) =>{
+  setForm({
+    ...form,
+    [e.target.name]: e.target.value,
+  })
+};
+// await fetch('http://localhost:3000/users', {
+//   method:'Post',
+//   headers: {'Content-Type': 'application/json'},
+//   body: JSON.stringify(FormData)
+// })
+
 function App() {
+
   return (
     <>
       <div className="bg-white max-w-2xl mx-auto mt-18 px-6 py-5 rounded-md shadow-xl font-dmsans ">
@@ -11,7 +29,7 @@ function App() {
 
         <main>
           <p className="pt-2 pb-4 text-lg">About you</p>
-          <form action="" className="flex flex-col space-y-6 ">
+          <form  id="formEasy" className="flex flex-col space-y-6 ">
             <div className="flex flex-col">
               <label htmlFor="fullname">Full name *</label>
               <input
@@ -21,6 +39,8 @@ function App() {
                 placeholder="Value"
                 required
                 className="border max-w-xs py-1 px-2"
+                value={form.fullname}
+                onChange={handleChange}
               />
             </div>
 
@@ -33,6 +53,8 @@ function App() {
                 placeholder="Value"
                 required
                 className="border max-w-xs py-1 px-2"
+                onChange={handleChange}
+                value={form.email}
               />
             </div>
 
@@ -44,6 +66,8 @@ function App() {
                 name="phone"
                 placeholder="Value"
                 className="border max-w-xs py-1 px-2"
+                onChange={handleChange}
+                value={form.phone}
               />
             </div>
 
