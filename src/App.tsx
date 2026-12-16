@@ -1,21 +1,36 @@
 import { useState } from "react";
 
-const [form, setForm] = useState({fullname: '', email:'', phone:''});
+// add custom alert for the form
 
-// const handleSubmit =;  
-const handleChange = (e: React.ChangeEvent<HTMLInputElement>) =>{
+
+
+
+function App() {
+
+  const [form, setForm] = useState({ fullname: "", email: "", phone: "" });
+
+  const [alert, setAlert] = useState({fullname})
+
+const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+  e.preventDefault();
+
+  if(form.email === ""){
+    return "please fill the email input";
+  }
+  await fetch("http://localhost:3000/users", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(form),
+  });
+
+};
+
+const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
   setForm({
     ...form,
     [e.target.name]: e.target.value,
-  })
+  });
 };
-// await fetch('http://localhost:3000/users', {
-//   method:'Post',
-//   headers: {'Content-Type': 'application/json'},
-//   body: JSON.stringify(FormData)
-// })
-
-function App() {
 
   return (
     <>
@@ -29,7 +44,11 @@ function App() {
 
         <main>
           <p className="pt-2 pb-4 text-lg">About you</p>
-          <form  id="formEasy" className="flex flex-col space-y-6 ">
+          <form
+            onSubmit={handleSubmit}
+            id="formEasy"
+            className="flex flex-col space-y-6 "
+          >
             <div className="flex flex-col">
               <label htmlFor="fullname">Full name *</label>
               <input
@@ -71,7 +90,11 @@ function App() {
               />
             </div>
 
-            <button type="submit" className="bg-gray-500 max-w-fit p-2 text-white rounded-xs">Submit form</button>
+            <button
+              className="bg-gray-500 hover:bg-sky-700 max-w-fit p-2 text-white rounded-xs focus:outline-2 focus:outline-offset-2 focus:outline-violet-500 active:bg-violet-700"
+            >
+              Submit form
+            </button>
           </form>
         </main>
       </div>
