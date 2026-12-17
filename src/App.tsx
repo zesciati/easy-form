@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // add custom alert for the form
 
@@ -15,7 +15,6 @@ function App() {
       email: "",
     };
 
-    
     if (form.email.trim() === "") {
       newError.email = "please the fill input email properly";
     }
@@ -34,6 +33,16 @@ function App() {
       body: JSON.stringify(form),
     });
   };
+
+  useEffect(() => {
+    if (!errors) return;
+
+    const timer = setTimeout(() => {
+      setErrors({ fullname: "", email: "" });
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [errors]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({
@@ -65,16 +74,17 @@ function App() {
                 type="text"
                 id="fullname"
                 name="fullname"
-                placeholder="Value"
-                required
+                placeholder="full name"
                 className="border max-w-xs py-1 px-2"
                 value={form.fullname}
                 onChange={handleChange}
               />
-            ({errors.fullname &&  <p className="text-red-500 text-sm"> 
-              {errors.fullname}</p>})
+              {errors.fullname && (
+                <p className="text-red-500 text-sm font-semibold">
+                  {errors.fullname}
+                </p>
+              )}
             </div>
-
 
             <div className="flex flex-col">
               <label htmlFor="email">Email *</label>
@@ -82,12 +92,16 @@ function App() {
                 type="email"
                 id="email"
                 name="email"
-                placeholder="Value"
-                required
+                placeholder="email"
                 className="border max-w-xs py-1 px-2"
                 onChange={handleChange}
                 value={form.email}
               />
+              {errors.email && (
+                <p className="text-red-500 text-sm font-semibold">
+                  {errors.email}
+                </p>
+              )}
             </div>
 
             <div className="flex flex-col">
@@ -96,7 +110,7 @@ function App() {
                 type="tel"
                 id="phone"
                 name="phone"
-                placeholder="Value"
+                placeholder="phone number"
                 className="border max-w-xs py-1 px-2"
                 onChange={handleChange}
                 value={form.phone}
