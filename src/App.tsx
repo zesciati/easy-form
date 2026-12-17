@@ -2,35 +2,45 @@ import { useState } from "react";
 
 // add custom alert for the form
 
-
-
-
 function App() {
-
   const [form, setForm] = useState({ fullname: "", email: "", phone: "" });
 
-  const [alert, setAlert] = useState({fullname})
+  const [errors, setErrors] = useState({ fullname: "", email: "" });
 
-const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
-  e.preventDefault();
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
 
-  if(form.email === ""){
-    return "please fill the email input";
-  }
-  await fetch("http://localhost:3000/users", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(form),
-  });
+    const newError = {
+      fullname: "",
+      email: "",
+    };
 
-};
+    
+    if (form.email.trim() === "") {
+      newError.email = "please the fill input email properly";
+    }
 
-const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-  setForm({
-    ...form,
-    [e.target.name]: e.target.value,
-  });
-};
+    if (form.fullname.trim() === "") {
+      newError.fullname = "please fill the input fullname properly";
+    }
+
+    setErrors(newError);
+
+    if (newError.fullname || newError.email) return;
+
+    await fetch("http://localhost:3000/users", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form),
+    });
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
+  };
 
   return (
     <>
@@ -61,7 +71,10 @@ const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
                 value={form.fullname}
                 onChange={handleChange}
               />
+            ({errors.fullname &&  <p className="text-red-500 text-sm"> 
+              {errors.fullname}</p>})
             </div>
+
 
             <div className="flex flex-col">
               <label htmlFor="email">Email *</label>
@@ -90,9 +103,7 @@ const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
               />
             </div>
 
-            <button
-              className="bg-gray-500 hover:bg-sky-700 max-w-fit p-2 text-white rounded-xs focus:outline-2 focus:outline-offset-2 focus:outline-violet-500 active:bg-violet-700"
-            >
+            <button className="bg-gray-500 hover:bg-sky-700 max-w-fit p-2 text-white rounded-xs focus:outline-2 focus:outline-offset-2 focus:outline-violet-500 active:bg-violet-700">
               Submit form
             </button>
           </form>
